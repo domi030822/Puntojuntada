@@ -32,3 +32,16 @@ async function loginUser() {
 
   toast('¡Bienvenido a PuntoJuntada!');
 }
+async function checkSession() {
+  const { data: { session } } = await sb.auth.getSession();
+
+  if (session) {
+    document.getElementById('auth-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+  } else {
+    document.getElementById('auth-screen').style.display = 'block';
+    document.getElementById('app').style.display = 'none';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', checkSession);
