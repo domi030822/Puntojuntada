@@ -13,6 +13,14 @@
   </header>
   <div id="toast" class="toast"></div>
   <main id="app"></main>
+  <div id="auth-screen" style="display:none;padding:25px">
+  <h2>🔥 PuntoJuntada</h2>
+  <h3>Bienvenido</h3>
+  <input id="auth-email" type="email" placeholder="Tu correo electrónico">
+  <input id="auth-password" type="password" placeholder="Tu contraseña">
+  <button class="btn" onclick="registerUser()">Crear cuenta</button>
+  <button class="btn" onclick="loginUser()">Iniciar sesión</button>
+</div>
   <button id="fab" class="fab" onclick="openNew()">+ Crear</button>
   <nav>
     <button id="b-home" onclick="goTab('home')">🧭 Salidas</button>
