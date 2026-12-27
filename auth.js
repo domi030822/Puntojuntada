@@ -52,6 +52,34 @@ async function checkSession() {
   const { data: { session } } = await sb.auth.getSession();
 
   if (session) {
+    const { data: profile } = await sb
+      .from('profiles')
+      .select('*')
+      .eq('id', session.user.id)
+      .maybeSingle();
+
+    if (profile) {
+      st.user = {
+        name: profile.name,
+        age: profile.age || '',
+        zone: profile.zone || '',
+        bio: profile.bio || '',
+        ig: profile.instagram || '',
+        photo: profile.photo_url || ''
+      };
+    }
+
+    document.getElementById('auth-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    render();
+  } else {
+    document.getElementById('auth-screen').style.display = 'block';
+    document.getElementById('app').style.display = 'none';
+  }
+}
+  const { data: { session } } = await sb.auth.getSession();
+
+  if (session) {
     document.getElementById('auth-screen').style.display = 'none';
     document.getElementById('app').style.display = 'block';
   } else {
