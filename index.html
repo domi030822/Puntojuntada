@@ -1,5 +1,51 @@
 <!DOCTYPE html>
-<html><body style="background:#0f172a;color:white;font-family:sans-serif;text-align:center;padding:50px;">
-<h1>🔥 PuntoJuntada</h1>
-<p>¡Conectado con éxito!</p>
-</body></html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PuntoJuntada</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <strong style="font-size:20px">🔥 PuntoJuntada</strong>
+    <span id="u-name" onclick="goTab('prof')">👤</span>
+  </header>
+  <div id="toast" class="toast"></div>
+  <main id="app"></main>
+  <button id="fab" class="fab" onclick="openNew()">+ Crear</button>
+  <nav>
+    <button id="b-home" onclick="goTab('home')">🧭 Salidas</button>
+    <button id="b-chat" onclick="goTab('chat')">💬 Chat</button>
+    <button id="b-prof" onclick="goTab('prof')">👤 Perfil</button>
+  </nav>
+  <div id="m-new" class="modal-bg"
+    onclick="if(event.target===this)closeM()">
+    <div class="modal">
+      <div class="row"><h3>✨ Nueva salida</h3>
+        <button class="btn" onclick="closeM()">✕</button></div>
+      <form onsubmit="addOuting(event)">
+        <select id="n-cat">
+          <option value="Fútbol">⚽ Fútbol</option>
+          <option value="Bares">🍻 Bares</option>
+          <option value="Boliche">🪩 Boliche</option>
+          <option value="Cine">🎬 Cine</option>
+          <option value="Juegos">🎮 Juegos</option>
+        </select>
+        <input id="n-tit" placeholder="Título del plan" required />
+        <input id="n-lug" placeholder="Lugar o barrio" required />
+        <input id="n-hor" placeholder="Día y hora" required />
+        <input id="n-max" type="number" value="8" min="2" />
+        <button class="btn" style="width:100%">Publicar</button>
+      </form>
+    </div>
+  </div>
+  <div id="m-user" class="modal-bg"
+    onclick="if(event.target===this)closeM()">
+    <div class="modal" id="m-user-b"></div>
+  </div>
+  <script src="data.js"></script><script src="app.js"></script>
+  <script src="actions.js"></script><script src="views.js"></script>
+  <script src="chat.js"></script><script src="ui.js"></script>
+</body>
+</html>
