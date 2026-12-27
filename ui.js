@@ -1,4 +1,43 @@
-function saveProf(e) {
+async function saveProf(e) {
+  e.preventDefault();
+
+  const { data: { user } } = await sb.auth.getUser();
+
+  if (!user) {
+    return alert('Tenés que iniciar sesión.');
+  }
+
+  const profile = {
+    id: user.id,
+    name: document.getElementById('p-nom').value.trim() || 'Invitado',
+    age: parseInt(document.getElementById('p-age').value) || null,
+    zone: document.getElementById('p-zon').value.trim(),
+    bio: document.getElementById('p-bio').value.trim(),
+    instagram: document.getElementById('p-ig').value.trim().replace(/^@/, ''),
+    photo_url: st.user.photo || ''
+  };
+
+  const { error } = await sb
+    .from('profiles')
+    .upsert(profile);
+
+  if (error) {
+    return alert('Error al guardar: ' + error.message);
+  }
+
+  st.user = {
+    ...st.user,
+    name: profile.name,
+    age: profile.age || '',
+    zone: profile.zone,
+    bio: profile.bio,
+    ig: profile.instagram
+  };
+
+  save();
+  toast('¡Perfil guardado en la nube! ✅');
+  render();
+}
   e.preventDefault();
   st.user = { ...st.user,
     name: document.getElementById('p-nom').value.trim() || 'Invitado',
