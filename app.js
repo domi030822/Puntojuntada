@@ -1,4 +1,5 @@
 let st = load();
+document.getElementById('app').style.display = 'none';
 function load() {
   try {
     const s = localStorage.getItem('pj_v1');
