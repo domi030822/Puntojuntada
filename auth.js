@@ -28,9 +28,25 @@ async function loginUser() {
   if (error) return alert(error.message);
 
   document.getElementById('auth-screen').style.display = 'none';
-  document.getElementById('app').style.display = 'block';
+  document.getElementById('auth-screen').style.display = 'none';
+document.getElementById('app').style.display = 'block';
 
-  toast('¡Bienvenido a PuntoJuntada!');
+const { data: profile } = await sb
+  .from('profiles')
+  .select('*')
+  .eq('id', data.user.id)
+  .maybeSingle();
+
+if (!profile) {
+  await sb.from('profiles').insert({
+    id: data.user.id,
+    name: email.split('@')[0]
+  });
+}
+
+toast('¡Bienvenido a PuntoJuntada!');
+
+  
 }
 async function checkSession() {
   const { data: { session } } = await sb.auth.getSession();
