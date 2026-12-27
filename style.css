@@ -1,1 +1,9 @@
-
+body { background:#0f172a; color:#f8fafc;
+  font-family:sans-serif; margin:0; padding:16px 16px 85px; }
+header { display:flex; justify-content:space-between;
+  align-items:center; padding-bottom:12px;
+  border-bottom:1px solid #334155; margin-bottom:14px; }
+.card { background:#1e293b; border-radius:16px;
+  padding:16px; margin-bottom:12px; }
+.btn { background:#6366f1; color:white; border:none;
+  border-radius:10px; padding:10px 14px; font-weight:bold; }
