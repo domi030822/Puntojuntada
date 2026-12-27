@@ -11,7 +11,7 @@ function viewChat(me) {
       ${esc(m.txt)}</div>`;
   }).join('');
   return `<div class="cats">${tabs}</div>
-    <div style="margin-bottom:65px">${list || 'Sin mensajes aún.'}</div>
+    <div style="margin-bottom:65px">${list || 'Sin mensajes.'}</div>
     <form class="chat-bar" onsubmit="sendMsg(event)">
       <input id="c-inp" placeholder="Mensaje en #${esc(st.room)}..."
         required style="margin:0;flex:1" />
@@ -19,7 +19,17 @@ function viewChat(me) {
 }
 function viewProf() {
   const u = st.user;
+  const del = u.photo ? `<button type="button" class="btn"
+    style="background:#334155" onclick="delPhoto()">Quitar</button>` : '';
   return `<div class="card"><h3>Tu Perfil</h3>
+    <div class="row" style="justify-content:flex-start;margin:10px 0">
+      <div class="avatar" style="width:60px;height:60px;font-size:22px">
+        ${avHtml(u.name, u.photo)}</div>
+      <label class="btn" style="margin:0;cursor:pointer">
+        📸 Subir foto<input type="file" accept="image/*"
+        onchange="pickPhoto(this)" style="display:none" /></label>
+      ${del}
+    </div>
     <form onsubmit="saveProf(event)">
       <label>Nombre</label>
       <input id="p-nom" value="${esc(u.name)}" required />
@@ -31,8 +41,7 @@ function viewProf() {
       <textarea id="p-bio" rows="2">${esc(u.bio)}</textarea>
       <label>Instagram (opcional, sin @)</label>
       <input id="p-ig" value="${esc(u.ig)}" placeholder="tu_usuario" />
-      <button class="btn" style="width:100%" type="submit">
-        Guardar cambios</button>
+      <button class="btn" style="width:100%">Guardar cambios</button>
     </form>
     <button class="btn" onclick="resetDemo()" style="width:100%;
       margin-top:8px;background:#334155">Reiniciar demo</button>
