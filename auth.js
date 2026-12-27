@@ -6,14 +6,51 @@ async function registerUser() {
     return alert('Ingresá un correo y una contraseña de al menos 6 caracteres.');
   }
 
-  const { data, error } = await sb.auth.signUp({
-    email,
-    password
-  });
+  const { error } = await sb.auth.signUp({ email, password });
 
   if (error) return alert(error.message);
 
   alert('¡Cuenta creada! Revisá tu correo para confirmar el registro.');
+}
+
+async function loadProfile(user) {
+  const { data: profile, error } = await sb
+    .from('profiles')
+    .select('*')
+    .eq('id', user.id)
+    .maybeSingle();
+
+  if (error) {
+    alert('Error al cargar el perfil: ' + error.message);
+    return;
+  }
+
+  if (profile) {
+    st.user = {
+      ...st.user,
+      name: profile.name || user.email.split('@')[0],
+      age: profile.age || '',
+      zone: profile.zone || '',
+      bio: profile.bio || '',
+      ig: profile.instagram || '',
+      photo: profile.photo_url || ''
+    };
+  } else {
+    const { error: insertError } = await sb.from('profiles').insert({
+      id: user.id,
+      name: user.email.split('@')[0]
+    });
+
+    if (insertError) {
+      alert('Error al crear el perfil: ' + insertError.message);
+      return;
+    }
+
+    st.user.name = user.email.split('@')[0];
+  }
+
+  save();
+  render();
 }
 
 async function loginUser() {
@@ -27,59 +64,25 @@ async function loginUser() {
 
   if (error) return alert(error.message);
 
-  document.getElementById('auth-screen').style.display = 'none';
-  document.getElementById('auth-screen').style.display = 'none';
-document.getElementById('app').style.display = 'block';
+  await loadProfile(data.user);
 
-const { data: profile } = await sb
-  .from('profiles')
-  .select('*')
-  .eq('id', data.user.id)
-  .maybeSingle();
+  document.getElementById('auth-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
 
-if (!profile) {
-  await sb.from('profiles').insert({
-    id: data.user.id,
-    name: email.split('@')[0]
-  });
+  toast('¡Bienvenido a PuntoJuntada!');
 }
 
-toast('¡Bienvenido a PuntoJuntada!');
-
-  
-}
 async function checkSession() {
-  const { data: { session } } = await sb.auth.getSession();
+  const { data, error } = await sb.auth.getSession();
 
-  if (session) {
-    const { data: profile } = await sb
-      .from('profiles')
-      .select('*')
-      .eq('id', session.user.id)
-      .maybeSingle();
-
-    if (profile) {
-      st.user = {
-        name: profile.name,
-        age: profile.age || '',
-        zone: profile.zone || '',
-        bio: profile.bio || '',
-        ig: profile.instagram || '',
-        photo: profile.photo_url || ''
-      };
-    }
-
-    document.getElementById('auth-screen').style.display = 'none';
-    document.getElementById('app').style.display = 'block';
-    render();
-  } else {
-    document.getElementById('auth-screen').style.display = 'block';
-    document.getElementById('app').style.display = 'none';
+  if (error) {
+    alert(error.message);
+    return;
   }
-}
-  const { data: { session } } = await sb.auth.getSession();
 
-  if (session) {
+  if (data.session) {
+    await loadProfile(data.session.user);
+
     document.getElementById('auth-screen').style.display = 'none';
     document.getElementById('app').style.display = 'block';
   } else {
