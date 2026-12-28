@@ -1,15 +1,22 @@
+
 async function addOuting(e) {
   e.preventDefault();
 
   const { data: { user } } = await sb.auth.getUser();
 
-  if (!user) return alert('Tenés que iniciar sesión.');
+  if (!user) {
+    return alert('Tenés que iniciar sesión.');
+  }
 
   const cat = document.getElementById('n-cat').value;
   const title = document.getElementById('n-tit').value.trim();
   const place = document.getElementById('n-lug').value.trim();
   const when = document.getElementById('n-hor').value.trim();
   const max = +document.getElementById('n-max').value || 8;
+
+  if (!title || !place || !when) {
+    return alert('Completá todos los campos.');
+  }
 
   const { data, error } = await sb
     .from('outings')
@@ -36,7 +43,10 @@ async function addOuting(e) {
     });
 
   if (memberError) {
-    return alert('La salida se creó, pero hubo un error al inscribirte: ' + memberError.message);
+    return alert(
+      'La salida se creó, pero hubo un error al inscribirte: ' +
+      memberError.message
+    );
   }
 
   st.outings.unshift({
@@ -67,7 +77,9 @@ async function sendMsg(e) {
 
   const { data: { user } } = await sb.auth.getUser();
 
-  if (!user) return alert('Tenés que iniciar sesión.');
+  if (!user) {
+    return alert('Tenés que iniciar sesión.');
+  }
 
   const { error } = await sb
     .from('messages')
@@ -82,25 +94,6 @@ async function sendMsg(e) {
   }
 
   inp.value = '';
-}
-
-  e.preventDefault();
-
-  const inp = document.getElementById('c-inp');
-  const txt = inp.value.trim();
-
-  if (!txt) return;
-
-  st.msgs.push({
-    room: st.room,
-    who: st.user.name || 'Invitado',
-    txt,
-    mine: true
-  });
-
-  inp.value = '';
-  save();
-  render();
 }
 
 function resetDemo() {
