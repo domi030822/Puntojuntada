@@ -57,7 +57,33 @@ async function addOuting(e) {
   render();
 }
 
-function sendMsg(e) {
+async function sendMsg(e) {
+  e.preventDefault();
+
+  const inp = document.getElementById('c-inp');
+  const txt = inp.value.trim();
+
+  if (!txt) return;
+
+  const { data: { user } } = await sb.auth.getUser();
+
+  if (!user) return alert('Tenés que iniciar sesión.');
+
+  const { error } = await sb
+    .from('messages')
+    .insert({
+      user_id: user.id,
+      room: st.room,
+      content: txt
+    });
+
+  if (error) {
+    return alert('Error al enviar mensaje: ' + error.message);
+  }
+
+  inp.value = '';
+}
+
   e.preventDefault();
 
   const inp = document.getElementById('c-inp');
